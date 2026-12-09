@@ -10,6 +10,19 @@ Le dossier `docs/` est publié avec GitHub Pages. Ouvre l'adresse du jeu :
 - **iPhone** : dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Le jeu s'ouvre ensuite en plein écran, comme une app.
 - **Tablette Android** : dans Chrome, ouvre le menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».
 
+## Installer l'app Android (GitHub Actions)
+
+À chaque changement du jeu sur `main`, GitHub construit une app Android de test (fichier `.apk`) et la met en téléchargement direct :
+
+https://github.com/Kvrtmxn/course-au-marche/releases/download/apk-latest/course-au-marche.apk
+
+1. Ouvre ce lien sur la tablette Android.
+2. Ouvre le fichier téléchargé. Android demande d'autoriser l'installation depuis le navigateur : accepte-la pour ce fichier.
+
+Chaque construction est signée avec une nouvelle clé de test. Pour installer une version plus récente, désinstalle d'abord l'ancienne.
+
+Pour relancer une construction à la main : onglet **Actions**, puis **APK Android**, puis **Run workflow**.
+
 ## Construire les apps avec Codemagic
 
 Le fichier `codemagic.yaml` contient deux constructions. Capacitor y emballe `docs/index.html` dans une vraie app.

@@ -1,0 +1,71 @@
+# Builds the Android test app (APK) and puts it in the "apk-latest" release,
+# so it can be downloaded straight from the tablet:
+# https://github.com/Kvrtmxn/course-au-marche/releases/download/apk-latest/course-au-marche.apk
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "assets/**"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.json"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Créer le projet Android
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --assetPath assets || echo "icônes par défaut"
+          npx cap sync android
+
+      - name: Construire l'APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Renommer l'APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk course-au-marche.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-au-marche-apk
+          path: course-au-marche.apk
+
+      - name: Publier dans la release apk-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest course-au-marche.apk \
+            --title "Course au Marché - APK de test" \
+            --notes "Version de test Android construite depuis ${GITHUB_SHA::7}. Télécharge course-au-marche.apk sur la tablette, puis ouvre-le pour l'installer." \
+            --target "$GITHUB_SHA"

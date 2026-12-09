@@ -1,0 +1,18 @@
+{
+  "name": "course-au-marche",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Course au Marché : Karty traverse le marché de Conakry en courant, poursuivi par Tantie.",
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/ios": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.1.1"
+  }
+}

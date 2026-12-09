@@ -1,0 +1,8 @@
+{
+  "appId": "com.courseaumarche.karty",
+  "appName": "Course au Marché",
+  "webDir": "docs",
+  "backgroundColor": "#121d4f",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" }
+}
